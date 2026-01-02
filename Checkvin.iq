@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIN PRO</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Tahoma, Arial;
+  background:#f4fbfd;
+  text-align:center;
+}
+.logo{
+  font-size:32px;
+  font-weight:bold;
+  color:#1cbfd3;
+  margin-top:40px;
+}
+.search-box{
+  background:linear-gradient(135deg,#1cbfd3,#6fe3f2);
+  margin:30px auto;
+  padding:30px;
+  max-width:500px;
+  border-radius:20px;
+  color:#fff;
+}
+.search-box input{
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  text-align:center;
+  margin-bottom:10px;
+  font-size:16px;
+}
+.search-box button{
+  width:100%;
+  padding:12px;
+  border-radius:30px;
+  border:none;
+  background:#fff;
+  color:#1cbfd3;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#reportPage{
+  display:none;
+}
+.report{
+  max-width:900px;
+  margin:30px auto;
+  padding:10px;
+}
+.box{
+  background:#fff;
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+  border-right:6px solid #1cbfd3;
+  text-align:right;
+}
+.box h3{
+  margin-top:0;
+  color:#1cbfd3;
+}
+.locked{
+  opacity:.9;
+}
+.blur{
+  height:150px;
+  background:url("https://i.imgur.com/8Qf4K6P.png") center/cover;
+  filter:blur(8px);
+  border-radius:10px;
+  margin:10px 0;
+}
+.whatsapp a{
+  display:inline-block;
+  background:#25D366;
+  color:#fff;
+  padding:15px 25px;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+}
+.footer{
+  margin:40px 0;
+  color:#666;
+  font-size:14px;
+}
+.price{
+  font-size:20px;
+  font-weight:bold;
+  margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="vinPage">
+  <div class="logo">VIN PRO</div>
+
+  <div class="search-box">
+    <h2>البحث عن طريق رمز VIN</h2>
+    <input id="vinInput" placeholder="أدخل رقم الشاصي (17 رمز)">
+    <button onclick="checkVIN()">فحص</button>
+  </div>
+</div>
+
+<div id="reportPage">
+  <div class="report">
+
+    <!-- معلومات السيارة -->
+    <div class="box">
+      <h3>معلومات السيارة</h3>
+      <p><b>الشركة:</b> <span id="make"></span></p>
+      <p><b>الموديل:</b> <span id="model"></span></p>
+      <p><b>السنة:</b> <span id="year"></span></p>
+      <p><b>نوع الوقود:</b> <span id="fuel"></span></p>
+      <p><b>فئة الهيكل:</b> <span id="body"></span></p>
+    </div>
+
+    <!-- أقسام مقفلة -->
+    <div class="box locked">
+      <h3>سجل الحوادث</h3>
+      <p>يتطلب تقرير مدفوع</p>
+    </div>
+
+    <div class="box locked">
+      <h3>صور الأضرار</h3>
+      <div class="blur"></div>
+      <p>الصور تتطلب تقرير مدفوع</p>
+    </div>
+
+    <div class="box locked">
+      <h3>الفحص الشامل</h3>
+      <ul>
+        <li>الخسارة الكلية: يتطلب تقرير مدفوع</li>
+        <li>الأضرار الهيكلية: يتطلب تقرير مدفوع</li>
+        <li>الوسائد الهوائية: يتطلب تقرير مدفوع</li>
+        <li>فحص العداد: يتطلب تقرير مدفوع</li>
+        <li>الاستدعاءات: يتطلب تقرير مدفوع</li>
+      </ul>
+    </div>
+
+    <div class="box locked">
+      <h3>سجل الملكية</h3>
+      <p>عدد الملاك: يتطلب تقرير مدفوع</p>
+      <p>نوع الاستخدام: يتطلب تقرير مدفوع</p>
+    </div>
+
+    <!-- من نحن -->
+    <div class="box">
+      <h3>من نحن</h3>
+      <p>
+        هذا الموقع مخصص لمساعدة المستخدمين على فحص أرقام الشاصي (VIN)
+        ومعرفة المعلومات الأساسية قبل شراء السيارة.
+      </p>
+      <p>
+        يتم الإشراف على العمل من خلال صفحة فيسبوك مختصة بكشف أضرار السيارات
+        وتقديم الاستشارات للمهتمين.
+      </p>
+      <p>
+        🔵 حسابنا على فيسبوك:
+        <br>
+        <a href="PUT_FACEBOOK_LINK_HERE" target="_blank">
+          زيارة صفحة الفيسبوك
+        </a>
+      </p>
+    </div>
+
+    <!-- الأسعار -->
+    <div class="box">
+      <h3>الأسعار</h3>
+      <p><b>الفحص الأساسي:</b></p>
+      <div class="price">5,000 دينار عراقي</div>
+
+      <p><b>التقرير الكامل:</b></p>
+      <div class="price">10,000 دينار عراقي</div>
+
+      <p>
+        يتم التواصل لإكمال الطلب عبر واتساب فقط
+      </p>
+    </div>
+
+    <!-- خانة مفيدة -->
+    <div class="box">
+      <h3>لماذا تفحص VIN؟</h3>
+      <ul>
+        <li>لتجنب شراء سيارة متضررة</li>
+        <li>لكشف الحوادث السابقة</li>
+        <li>لمعرفة حالة العداد</li>
+        <li>لاتخاذ قرار شراء صحيح</li>
+      </ul>
+    </div>
+
+    <!-- واتساب -->
+    <div class="whatsapp">
+      <a href="https://wa.me/9647829832489" target="_blank">
+        📲 للحصول على التقرير الكامل تواصل واتساب
+      </a>
+    </div>
+
+    <div class="footer">
+      هذا التقرير المجاني يعرض معلومات أساسية فقط ولا يشمل سجل الحوادث الكامل.
+    </div>
+
+  </div>
+</div>
+
+<script>
+async function checkVIN(){
+  const vin=document.getElementById("vinInput").value.trim();
+  if(vin.length!==17){
+    alert("الرجاء إدخال رقم شاصي صحيح");
+    return;
+  }
+
+  const res=await fetch(
+    "https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/"+vin+"?format=json"
+  );
+  const data=await res.json();
+  const car=data.Results[0];
+
+  document.getElementById("make").innerText=car.Make||"غير متوفر";
+  document.getElementById("model").innerText=car.Model||"غير متوفر";
+  document.getElementById("year").innerText=car.ModelYear||"غير متوفر";
+  document.getElementById("fuel").innerText=car.FuelTypePrimary||"غير متوفر";
+  document.getElementById("body").innerText=car.BodyClass||"غير متوفر";
+
+  document.getElementById("vinPage").style.display="none";
+  document.getElementById("reportPage").style.display="block";
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
